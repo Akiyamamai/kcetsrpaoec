@@ -16,6 +16,8 @@
       :focus-visible { outline: 2px solid #f8f0d0; outline-offset: 2px; }
       label.show { display: flex; gap: 8px; align-items: center; justify-content: center; }
       label.show input { width: 20px; height: 20px; }
+      /* The moment it takes to see if this device is logged in: show nothing, so no loading bar comes before the password. */
+      .wait { visibility: hidden; }
       #busy { display: none; }
       .busy #ask { display: none; }
       .busy #busy { display: block; }
@@ -27,8 +29,8 @@
     </style>
   </head>
   <body>
-    <form id="form" class="busy">
-      <div id="busy"><span id="what">Loading...</span><div id="bar"><div id="fill"></div></div></div>
+    <form id="form" class="wait">
+      <div id="busy"><span id="what"></span><div id="bar"><div id="fill"></div></div></div>
       <div id="ask">
         <label for="pass">Password</label>
         <input id="pass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" />
